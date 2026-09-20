@@ -1,0 +1,29 @@
+[project]
+name = "mavlink-tani-motoru"
+version = "0.1.0"
+description = "MAVLink telemetri kayıtlarında anomali tespiti (Z-skoru + IQR + CUSUM)"
+requires-python = ">=3.10"
+dependencies = ["pymavlink>=2.4.0"]
+license = {text = "MIT"}
+readme = "README.md"
+keywords = ["mavlink", "telemetri", "anomali", "arduPilot"]
+
+[project.scripts]
+mavlink-tani = "mavlink_tani.cli:main"
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+line-length = 88
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

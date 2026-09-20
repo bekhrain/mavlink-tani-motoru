@@ -1,0 +1,38 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.so
+*.egg
+*.egg-info/
+dist/
+build/
+.eggs/
+*.whl
+
+# Sanal ortam
+.venv/
+venv/
+env/
+
+# Test ve kapsam
+.pytest_cache/
+.coverage
+htmlcov/
+.tox/
+
+# IDE
+.vscode/
+.idea/
+*.iml
+
+# Dağıtım / paketleme
+MANIFEST
+*.spec
+
+# Ortam değişkenleri
+.env
+
+# Günlük dosyalar
+*.log
