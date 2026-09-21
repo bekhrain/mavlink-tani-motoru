@@ -1,0 +1,25 @@
+{
+  "meta": {
+    "file": "tests/unit/fixtures/short.bin",
+    "duration_s": 0.035,
+    "channels_analyzed": 1
+  },
+  "anomaliler": [
+    {
+      "channel": "GPS.speed",
+      "method": "zscore",
+      "timestamp": 1.0,
+      "value": 1.5,
+      "score": 1.2649110640673518,
+      "threshold": 1.0
+    },
+    {
+      "channel": "GPS.speed",
+      "method": "zscore",
+      "timestamp": 5.0,
+      "value": 7.5,
+      "score": 1.2649110640673518,
+      "threshold": 1.0
+    }
+  ]
+}

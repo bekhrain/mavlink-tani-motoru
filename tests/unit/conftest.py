@@ -9,6 +9,44 @@ _HEAD = bytes([0xA3, 0x95])
 _FMT_TYPE = 0x80
 
 
+def _create_short_tlog(path: Path) -> None:
+    """5 SCALED_IMU kaydı içeren minimal .tlog fixture.
+
+    Format: 8 byte big-endian uint64 (µs) + MAVLink v1 paketi.
+    SCALED_IMU → SCALED_IMU.xacc kanalı (5 değer).
+    """
+    try:
+        from pymavlink.dialects.v10 import ardupilotmega as dialect
+    except ImportError:
+        from pymavlink.dialects.v20 import (  # type: ignore[no-redef]
+            ardupilotmega as dialect,
+        )
+
+    mav = dialect.MAVLink(None)
+    mav.srcSystem = 1
+    mav.srcComponent = 1
+
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with open(path, "wb") as f:
+        for i in range(5):
+            ts_us = (i + 1) * 1_000_000
+            msg = mav.scaled_imu_encode(
+                time_boot_ms=i * 1000,
+                xacc=(i + 1) * 981,
+                yacc=0,
+                zacc=-9810,
+                xgyro=0,
+                ygyro=0,
+                zgyro=0,
+                xmag=0,
+                ymag=0,
+                zmag=0,
+            )
+            buf = msg.pack(mav)
+            f.write(struct.pack(">Q", ts_us))
+            f.write(bytes(buf))
+
+
 def _create_short_bin(path: Path) -> None:
     """5 GPS.speed kaydı içeren minimal DataFlash binary (.bin) fixture.
 
@@ -47,3 +85,11 @@ def create_bin_fixture() -> None:
     dest = _FIXTURES / "short.bin"
     if not dest.exists():
         _create_short_bin(dest)
+
+
+@pytest.fixture(scope="session", autouse=True)
+def create_tlog_fixture() -> None:
+    """short.tlog yoksa oluştur (oturum başında bir kez)."""
+    dest = _FIXTURES / "short.tlog"
+    if not dest.exists():
+        _create_short_tlog(dest)

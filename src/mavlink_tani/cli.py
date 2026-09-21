@@ -10,7 +10,7 @@ from dataclasses import asdict
 
 from .detector import detect_cusum, detect_iqr, detect_zscore
 from .models import DetectorConfig, ReportMeta
-from .parser import _parse_bin
+from .parser import parse
 
 _DETECTORS = {
     "zscore": detect_zscore,
@@ -56,17 +56,6 @@ def main(argv: list[str] | None = None) -> int:
     args = parser.parse_args(argv)
 
     dosya: str = args.dosya
-    if not (dosya.endswith(".bin") or dosya.endswith(".tlog")):
-        print(
-            f"Hata: desteklenmeyen format (yalnız .bin ve .tlog): {dosya}",
-            file=sys.stderr,
-        )
-        return 1
-
-    if dosya.endswith(".tlog"):
-        print("Hata: .tlog desteği henüz eklenmedi", file=sys.stderr)
-        return 1
-
     cfg = DetectorConfig(
         zscore_threshold=args.zscore_threshold,
         iqr_multiplier=args.iqr_multiplier,
@@ -79,9 +68,16 @@ def main(argv: list[str] | None = None) -> int:
     try:
         # pymavlink parser prints warnings to stdout; redirect to stderr
         with contextlib.redirect_stdout(sys.stderr):
-            kanallar = _parse_bin(dosya, kanal_filtresi)
+            kanallar = parse(dosya, kanal_filtresi)
+    except ValueError as exc:
+        print(f"Hata: {exc}", file=sys.stderr)
+        return 1
     except FileNotFoundError:
-        print(f"Hata: dosya bulunamadı: {dosya}", file=sys.stderr)
+        print(
+            f"Hata: dosya bulunamadı: {dosya!r}. "
+            "Dosya yolunun doğru olduğunu ve dosyanın var olduğunu kontrol edin.",
+            file=sys.stderr,
+        )
         return 1
     except Exception as exc:
         print(f"Hata: ayrıştırma başarısız: {exc}", file=sys.stderr)

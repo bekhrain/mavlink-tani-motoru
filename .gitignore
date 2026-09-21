@@ -36,3 +36,6 @@ MANIFEST
 
 # Günlük dosyalar
 *.log
+
+# fabrika ilerleme takibi
+.fabrika/
