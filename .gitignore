@@ -39,3 +39,4 @@ MANIFEST
 
 # fabrika ilerleme takibi
 .fabrika/
+.veto
