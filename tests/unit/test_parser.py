@@ -50,7 +50,7 @@ def _write_dup_tlog(path: Path) -> None:
     try:
         from pymavlink.dialects.v10 import ardupilotmega as dialect
     except ImportError:
-        from pymavlink.dialects.v20 import ardupilotmega as dialect  # type: ignore[no-redef]
+        from pymavlink.dialects.v20 import ardupilotmega as dialect
     mav = dialect.MAVLink(None)
     mav.srcSystem = 1
     mav.srcComponent = 1
